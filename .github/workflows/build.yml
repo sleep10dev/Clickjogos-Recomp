@@ -1,0 +1,146 @@
+name: build
+
+# Gera os pacotes a partir do código: web, Windows, Linux e Android.
+#
+# As capas e a marca do espelho não vivem no Git (são ~234 MB de imagens).
+# O workflow baixa `mirror-assets.tar.gz` da release e o descompacta em
+# dist/mirror antes de empacotar. Sem esse arquivo o app compila, mas sem capas.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: '24'
+  ASSET_URL: https://github.com/sleep10dev/Clickjogos-Recomp/releases/download/v0.1.0/mirror-assets.tar.gz
+
+jobs:
+  web:
+    name: Web (build + testes de unidade)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Testes de unidade
+        run: npm test
+      - name: Build do app
+        run: npx vite build
+      - name: Recursos do espelho
+        run: |
+          curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
+          tar -xzf mirror-assets.tar.gz -C dist
+          du -sh dist/mirror
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 14
+
+  windows:
+    name: Windows (NSIS)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Recursos do espelho
+        shell: bash
+        run: |
+          curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
+          tar -xzf mirror-assets.tar.gz -C dist
+      - name: Empacotar
+        run: npx electron-builder --win --config electron-builder.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: releases/*.exe
+          retention-days: 14
+
+  linux:
+    name: Linux (tar.gz + AppImage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Recursos do espelho
+        run: |
+          curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
+          tar -xzf mirror-assets.tar.gz -C dist
+      - name: Empacotar
+        run: npx electron-builder --linux --config electron-builder.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: |
+            releases/*.tar.gz
+            releases/*.AppImage
+          retention-days: 14
+
+  android:
+    name: Android (APK)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npx vite build
+      - name: Recursos do espelho
+        run: |
+          curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
+          tar -xzf mirror-assets.tar.gz -C dist
+      - name: Sincronizar com o projeto Android
+        run: npx cap copy android
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  publish:
+    name: Anexar à release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            artifacts/windows-installer/*.exe
+            artifacts/linux-package/*.tar.gz
+            artifacts/linux-package/*.AppImage
+            artifacts/android-apk/app-debug.apk
+          fail_on_unmatched_files: false
