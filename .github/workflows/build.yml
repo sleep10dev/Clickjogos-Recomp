@@ -31,13 +31,15 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Testes de unidade
-        run: npm test
+        run: node --test tests/unit/*.test.mjs
       - name: Build do app
         run: npx vite build
       - name: Recursos do espelho
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz -C dist
+          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
+          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
           du -sh dist/mirror
       - uses: actions/upload-artifact@v4
         with:
@@ -61,6 +63,7 @@ jobs:
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz -C dist
+          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
       - name: Empacotar
         run: npx electron-builder --win --config electron-builder.yml
       - uses: actions/upload-artifact@v4
@@ -84,6 +87,7 @@ jobs:
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz -C dist
+          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
       - name: Empacotar
         run: npx electron-builder --linux --config electron-builder.yml
       - uses: actions/upload-artifact@v4
@@ -113,6 +117,7 @@ jobs:
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz -C dist
+          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
       - name: Sincronizar com o projeto Android
         run: npx cap copy android
       - name: Compilar APK

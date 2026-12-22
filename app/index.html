@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2e323d" />
+    <!--
+      CSP: a interface só carrega recursos locais. Os jogos externos rodam em
+      iframes de terceiros (frame-src), que têm políticas próprias.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: data: blob: cjgame:; frame-src 'self' https: cjgame:; media-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Click Jogos Reborn: o catálogo clássico do Click Jogos reorganizado para navegadores atuais, com busca, categorias, favoritos e funcionamento offline."
+    />
+    <title>Click Jogos Reborn</title>
+    <link rel="stylesheet" href="./src/styles/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header id="cabecalho" class="site-header" role="banner"></header>
+    <main id="conteudo" class="site-main" tabindex="-1"></main>
+    <footer id="rodape" class="site-footer"></footer>
+    <div id="camadas" class="layers" aria-live="polite"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        O Click Jogos Reborn precisa de JavaScript ativado para carregar o catálogo.
+      </p>
+    </noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
