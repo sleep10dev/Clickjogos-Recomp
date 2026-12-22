@@ -62,6 +62,8 @@ jobs:
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz
           cp -r mirror/. .
+      - name: Build do app
+        run: npx vite build && node tools/prepare-assets.mjs
       - name: Empacotar
         run: npx electron-builder --win --publish never --config electron-builder.yml
       - uses: actions/upload-artifact@v4
@@ -85,6 +87,8 @@ jobs:
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
           tar -xzf mirror-assets.tar.gz
           cp -r mirror/. .
+      - name: Build do app
+        run: npx vite build && node tools/prepare-assets.mjs
       - name: Empacotar
         run: npx electron-builder --linux --publish never --config electron-builder.yml
       - uses: actions/upload-artifact@v4
