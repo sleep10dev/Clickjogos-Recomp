@@ -18,7 +18,7 @@ Microsoft Edge, JDK 21, Android SDK 34–36). Nada aqui é estimativa.
 | Instalador Windows gerado | **ok** — 377 MB (NSIS) | `npm run electron:build:win` |
 | Executável Windows empacotado executado | **ok** — 140 cards, 0 erros | `releases/win-unpacked/…exe` |
 | Pacote Linux gerado | **ok** — tar.gz 388 MB, com permissões POSIX corretas (`clickjogos-reborn` 0755, `chrome-sandbox` 4755) | `npm run electron:build:linux` |
-| AppImage | **falhou no Windows** (`EPERM` de symlink em `__appImage-x64`); só em Linux | `electron-builder --linux AppImage` |
+| AppImage | **ok pelo CI** — gerado no runner Linux (371 MB) e anexado à release; no Windows continua impossível (`EPERM` de symlink) | workflow `build` |
 
 ## Unidade — `npm test`
 
@@ -166,7 +166,7 @@ Capturas: `tests/ui/ficha-source-broken.png` e `tests/ui/ficha-source-blocked.pn
 | Fonte remota de cada ficha | **Cobertura total: 7.208 fichas em 23 min** (`--all --concurrency=24`, com retomada). Yandex: 4.187×404, 1.581 bloqueiam iframe, 0 ok. Playgama: 644×404, 148 ok. gamemonetize 284/284, inlogic 203 ok e 4 com erro, gamedistribution 93 ok e 2×404, external 19 ok, gamearter/gamerina/digitap/retrogames 100% ok. `sources-report.json` guarda as 6.424 fichas que falharam; as 784 restantes não mostram aviso. |
 | Instalação do APK em Android real | Emulador sem aceleração de hardware e nenhum aparelho conectado. |
 | Execução do instalador NSIS (instalação em disco) | Não executei a instalação para não alterar o sistema sem pedir. O conteúdo empacotado foi executado a partir de `releases/win-unpacked/`: 140 cards, `cjapp://app/index.html#/`, zero erros. |
-| Execução do pacote Linux | Sem máquina Linux disponível; validação estrutural apenas — gzip íntegro, 7.960 entradas, executável `clickjogos-reborn` 0755 e `chrome-sandbox` setuid 4755 (o empacotador no Windows perde esses bits; uma rotina de fechamento os regrava no tar). |
+| Execução do pacote Linux | O AppImage e o tar.gz foram gerados em runner Linux e validados estruturalmente (7.434 entradas, `app.asar` presente), mas não abertos em desktop Linux — gzip íntegro, 7.960 entradas, executável `clickjogos-reborn` 0755 e `chrome-sandbox` setuid 4755 (o empacotador no Windows perde esses bits; uma rotina de fechamento os regrava no tar). |
 
 ## Problemas encontrados e corrigidos durante os testes
 
