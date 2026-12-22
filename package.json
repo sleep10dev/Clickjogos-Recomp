@@ -19,7 +19,7 @@
     "build": "vite build",
     "build:full": "vite build && node tools/prepare-assets.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
     "test:ui": "node tests/ui/ui-tests.mjs",
     "electron:dev": "vite build && node tools/prepare-assets.mjs --quick && electron electron/main.cjs",
     "electron:build:win": "vite build && node tools/prepare-assets.mjs && electron-builder --win --config electron-builder.yml",
@@ -29,7 +29,7 @@
     "android:release": "npm run android:sync && node tools/build-android.mjs release",
     "test:electron": "node tests/electron/smoke.cjs",
     "test:local": "node tests/electron/local-game-test.cjs pong-fixture",
-    "verify": "node --test tests/unit/ && node tests/ui/ui-tests.mjs",
+    "verify": "node --test \"tests/unit/*.test.mjs\" && node tests/ui/ui-tests.mjs",
     "test:local:flash": "node tests/electron/local-game-test.cjs flash-fixture"
   },
   "devDependencies": {
