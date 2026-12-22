@@ -70,12 +70,14 @@ npm run electron:build:win    # instalador NSIS em releases/
 npm run electron:build:linux  # pacotes Linux em releases/
 ```
 
-Artefatos já gerados nesta máquina:
+Os instaladores prontos estão na página de releases:
+**[v0.1.0](https://github.com/sleep10dev/Clickjogos-Recomp/releases/tag/v0.1.0)**.
 
 | Arquivo | Tamanho | Situação |
 | --- | --- | --- |
-| `releases/ClickJogosReborn-0.1.0-win-x64.exe` | 363 MB | instalador NSIS (não assinado) |
-| `releases/ClickJogosReborn-0.1.0-linux-x64.tar.gz` | 362 MB | pacote portátil Linux |
+| `ClickJogosReborn-0.1.0-win-x64.exe` | 377 MB | instalador NSIS (não assinado) |
+| `ClickJogosReborn-0.1.0-linux-x64.tar.gz` | 388 MB | pacote portátil Linux |
+| `ClickJogosReborn-0.1.0-android.apk` | 262 MB | APK debug (`minSdk 26`) |
 
 O **AppImage** precisa ser gerado em Linux: no Windows o `appimagetool` falha ao criar
 symlinks (`EPERM`). Em Linux, `npm run electron:build:linux` gera os dois formatos.
