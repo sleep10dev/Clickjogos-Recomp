@@ -1,4 +1,4 @@
-🎮 Click Jogos Reborn
+# 🎮 Click Jogos Reborn
 
 A experiência clássica do Click Jogos, reconstruída para uma nova geração.
 
