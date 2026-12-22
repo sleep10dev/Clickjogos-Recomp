@@ -8,7 +8,7 @@ A aplicação transforma o espelho das páginas do site original em uma platafor
 
 Com mais de 7.200 jogos catalogados e 55 categorias, o projeto busca reunir uma grande variedade de títulos em um único ambiente, mantendo a essência dos antigos portais de jogos enquanto incorpora funcionalidades atuais.
 
-✨ Principais recursos
+# ✨ Principais recursos
 
 O Click Jogos Reborn combina elementos clássicos com funcionalidades modernas para oferecer uma experiência completa de navegação.
 
@@ -34,7 +34,7 @@ Identificação de disponibilidade: diferenciação entre jogos que possuem arqu
 
 Interface responsiva: adaptação a diferentes tamanhos de tela e dispositivos.
 
-🌐 Experiência offline
+# 🌐 Experiência offline
 
 Um dos principais objetivos do projeto é oferecer uma experiência que não dependa constantemente de uma conexão com a internet.
 
@@ -48,7 +48,7 @@ Por esse motivo, os jogos que ainda não possuem pacotes locais dependem de suas
 
 O projeto possui uma estrutura preparada para receber jogos locais, incluindo títulos HTML5 e jogos Flash compatíveis com o emulador Ruffle.
 
-🖥️ Compatibilidade multiplataforma
+# 🖥️ Compatibilidade multiplataforma
 
 O Click Jogos Reborn foi desenvolvido pensando na possibilidade de utilizar a plataforma em diferentes dispositivos e sistemas operacionais.
 
@@ -90,7 +90,7 @@ Interface adaptada para dispositivos móveis.
 
 Recursos locais integrados ao aplicativo.
 
-🎨 Interface e identidade visual
+# 🎨 Interface e identidade visual
 
 A proposta visual procura equilibrar nostalgia e modernidade.
 
@@ -98,7 +98,7 @@ A navegação mantém a essência dos antigos portais de jogos, mas apresenta um
 
 A interface foi projetada para facilitar o acesso ao catálogo, reduzir etapas desnecessárias e proporcionar uma experiência consistente entre as diferentes plataformas.
 
-🕹️ Compatibilidade com jogos
+# 🕹️ Compatibilidade com jogos
 
 A plataforma possui uma estrutura de carregamento capaz de identificar diferentes fontes de jogos.
 
@@ -122,7 +122,7 @@ A compatibilidade depende das características de cada título e das permissões
 
 Alguns portais podem impedir a incorporação de seus jogos em aplicações externas. Nesses casos, a plataforma identifica a limitação e oferece a possibilidade de abrir o jogo diretamente no navegador.
 
-📊 Estado atual do projeto
+# 📊 Estado atual do projeto
 
 O projeto já possui sua estrutura principal implementada e passou por testes de funcionamento.
 
@@ -194,7 +194,7 @@ O catálogo representa os jogos identificados no espelho original, e não uma co
 
 Essa distinção é importante para apresentar corretamente o estado atual do desenvolvimento e evitar expectativas incorretas.
 
-🔧 Tecnologias utilizadas
+# 🔧 Tecnologias utilizadas
 
 O projeto utiliza tecnologias modernas para garantir compatibilidade, organização e possibilidade de expansão.
 
@@ -216,7 +216,7 @@ LocalStorage: persistência de favoritos e histórico.
 
 A arquitetura modular permite evoluir os recursos da plataforma sem comprometer o espelho original.
 
-🏗️ Preservação do conteúdo original
+# 🏗️ Preservação do conteúdo original
 
 O projeto utiliza um espelho local das páginas do Click Jogos como fonte para reconstruir o catálogo.
 
@@ -224,7 +224,7 @@ As informações disponíveis são extraídas e organizadas em uma estrutura pr�
 
 O espelho original permanece intacto: a aplicação utiliza seu conteúdo como referência, sem modificar os arquivos originais.
 
-🚀 Objetivos futuros
+# 🚀 Objetivos futuros
 
 O desenvolvimento do Click Jogos Reborn busca ampliar gradualmente as possibilidades da plataforma.
 
@@ -244,7 +244,7 @@ Melhorar os mecanismos de armazenamento e gerenciamento de conteúdo.
 
 Expandir os recursos de preservação digital.
 
-⚖️ Direitos autorais e créditos
+# ⚖️ Direitos autorais e créditos
 
 O Click Jogos Reborn é um projeto independente, sem fins comerciais, desenvolvido com finalidade de preservação digital e reconstrução da experiência de navegação.
 
