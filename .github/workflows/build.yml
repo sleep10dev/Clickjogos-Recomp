@@ -2,9 +2,9 @@ name: build
 
 # Gera os pacotes a partir do código: web, Windows, Linux e Android.
 #
-# As capas e a marca do espelho não vivem no Git (são ~234 MB de imagens).
-# O workflow baixa `mirror-assets.tar.gz` da release e o descompacta em
-# dist/mirror antes de empacotar. Sem esse arquivo o app compila, mas sem capas.
+# As capas e a marca do espelho não vivem no Git (são ~234 MB). O workflow baixa
+# `mirror-assets.tar.gz` da release, recoloca a árvore na raiz do repositório e
+# então empacota — assim os binários saem iguais aos compilados localmente.
 
 on:
   push:
@@ -30,17 +30,16 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - name: Testes de unidade
-        run: node --test tests/unit/*.test.mjs
-      - name: Build do app
-        run: npx vite build
-      - name: Recursos do espelho
+      - name: Capas do espelho
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
-          tar -xzf mirror-assets.tar.gz -C dist
-          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
-          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
-          du -sh dist/mirror
+          tar -xzf mirror-assets.tar.gz
+          cp -r mirror/. .
+          test -d _cdn || { echo "pacote de capas ausente"; exit 1; }
+      - name: Testes de unidade
+        run: npm test
+      - name: Build do app
+        run: npx vite build && node tools/prepare-assets.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist
@@ -57,15 +56,14 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - run: npx vite build
-      - name: Recursos do espelho
+      - name: Capas do espelho
         shell: bash
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
-          tar -xzf mirror-assets.tar.gz -C dist
-          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
+          tar -xzf mirror-assets.tar.gz
+          cp -r mirror/. .
       - name: Empacotar
-        run: npx electron-builder --win --config electron-builder.yml
+        run: npx electron-builder --win --publish never --config electron-builder.yml
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
@@ -82,14 +80,13 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
-      - run: npx vite build
-      - name: Recursos do espelho
+      - name: Capas do espelho
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
-          tar -xzf mirror-assets.tar.gz -C dist
-          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
+          tar -xzf mirror-assets.tar.gz
+          cp -r mirror/. .
       - name: Empacotar
-        run: npx electron-builder --linux --config electron-builder.yml
+        run: npx electron-builder --linux --publish never --config electron-builder.yml
       - uses: actions/upload-artifact@v4
         with:
           name: linux-package
@@ -112,14 +109,13 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm ci
-      - run: npx vite build
-      - name: Recursos do espelho
+      - name: Capas do espelho
         run: |
           curl -sSL -o mirror-assets.tar.gz "$ASSET_URL"
-          tar -xzf mirror-assets.tar.gz -C dist
-          test -d dist/mirror/_cdn || { echo "pacote de capas ausente"; exit 1; }
+          tar -xzf mirror-assets.tar.gz
+          cp -r mirror/. .
       - name: Sincronizar com o projeto Android
-        run: npx cap copy android
+        run: npx vite build && node tools/prepare-assets.mjs && npx cap copy android
       - name: Compilar APK
         run: |
           cd android
