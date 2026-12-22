@@ -1,183 +1,257 @@
-# Click Jogos Reborn
+🎮 Click Jogos Reborn
 
-Reconstrução da experiência clássica do **Click Jogos** como uma aplicação moderna,
-offline-first, com versões para navegador, Windows, Linux e Android.
+A experiência clássica do Click Jogos, reconstruída para uma nova geração.
 
-O projeto parte do espelho de páginas do site original que já está nesta pasta e o
-transforma em uma plataforma navegável: catálogo com 7.208 jogos, 55 categorias,
-busca, favoritos, histórico e um sistema de carregamento de jogos que sabe
-distinguir o que é local do que depende de internet.
+O Click Jogos Reborn é um projeto independente de reconstrução e preservação digital da experiência clássica do Click Jogos. Seu objetivo é trazer de volta a organização, a identidade e a facilidade de navegação de um dos portais de jogos mais conhecidos da internet, utilizando tecnologias modernas e oferecendo suporte a diferentes plataformas.
 
-> **Estado atual, sem maquiagem:** o espelho **não trouxe nenhum arquivo de jogo**.
-> Os 7.208 títulos apontam para iframes de portais externos (Yandex Games, Playgama,
-> GameMonetize, InLogic, GameDistribution e outros). Por isso, hoje, todos aparecem
-> como **“Somente online”** e a pasta `games/` está vazia. Interface, catálogo, capas,
-> busca, categorias, favoritos e histórico funcionam 100% offline. O relatório
-> completo está em [docs/RELATORIO-TESTES.md](docs/RELATORIO-TESTES.md), o retrato das
-> fontes em [docs/RELATORIO-FONTES.md](docs/RELATORIO-FONTES.md) e o fechamento da última
-> sessão em [docs/RELATORIO-SESSAO.md](docs/RELATORIO-SESSAO.md).
+A aplicação transforma o espelho das páginas do site original em uma plataforma navegável, com catálogo estruturado, interface renovada e recursos que tornam a experiência mais prática, organizada e acessível.
 
----
+Com mais de 7.200 jogos catalogados e 55 categorias, o projeto busca reunir uma grande variedade de títulos em um único ambiente, mantendo a essência dos antigos portais de jogos enquanto incorpora funcionalidades atuais.
 
-## O que já funciona
+✨ Principais recursos
 
-| Área | Situação |
-| --- | --- |
-| Catálogo (7.208 jogos, 55 categorias) | Gerado automaticamente do espelho |
-| Capas locais (7.158 arquivos, ~220 MB) | Presentes; 7.201 fichas têm capa, algumas compartilham o mesmo arquivo |
-| Busca por nome e descrição, sem acento | Funcionando |
-| Categorias, ordenação e paginação | Funcionando |
-| Favoritos persistentes | Funcionando (localStorage) |
-| Jogados recentemente | Funcionando (localStorage) |
-| Tela cheia do jogo | Funcionando (Fullscreen API + modo teatro) |
-| Carregamento sob demanda (sem iframes na abertura) | Funcionando |
-| Filtro “Disponível offline” em categoria e busca | Funcionando |
-| Jogos Flash via Ruffle (quando houver SWF) | Validado com SWF sintético |
-| Tratamento de erro sem tela infinita | Funcionando (limite de 25 s) |
-| Offline da interface e do catálogo | Funcionando (service worker) |
-| Execução offline de jogos | **Depende de pacotes locais em `games/`** |
-| Versão Windows/Linux (Electron) | Construída e testada |
-| Versão Android (Capacitor + Gradle) | Construída (APK) |
+O Click Jogos Reborn combina elementos clássicos com funcionalidades modernas para oferecer uma experiência completa de navegação.
 
----
+Catálogo com mais de 7.200 jogos: uma extensa coleção de títulos organizados e identificados a partir do conteúdo disponível no espelho original.
 
-## Como usar
+55 categorias: jogos separados por diferentes gêneros e estilos, facilitando a descoberta de novos títulos.
 
-### Navegador (modo desenvolvimento)
+Pesquisa inteligente: localização de jogos por nome ou descrição, incluindo buscas que desconsideram diferenças de acentuação.
 
-```bash
-npm install
-npm run catalog     # gera o catálogo a partir do espelho (uma vez)
-npm run dev         # abre em http://localhost:5178
-```
+Sistema de favoritos: possibilidade de salvar jogos preferidos e acessá-los posteriormente.
 
-### Navegador (build estática)
+Histórico de jogos: registro dos títulos acessados recentemente.
 
-```bash
-npm run build       # gera dist/ (com dados e fontes)
-npm run assets      # copia as capas do espelho para dist/mirror (opcional, ~220 MB)
-npm run preview     # serve dist/ em http://localhost:4178
-```
+Ordenação e paginação: organização do catálogo para facilitar a navegação mesmo com milhares de títulos.
 
-Sem `npm run assets`, a build funciona, mas as capas apontam para arquivos ausentes.
-Com ela, o pacote `dist/` fica autocontido.
+Capas locais: milhares de imagens armazenadas junto à aplicação, permitindo visualizar o catálogo sem depender de servidores externos.
 
-### Desktop (Windows e Linux)
+Tela cheia: experiência de jogo mais imersiva, com suporte ao modo de tela cheia e modo teatro.
 
-```bash
-npm run electron:dev          # build + assets rápidos + abre o app
-npm run electron:build:win    # instalador NSIS em releases/
-npm run electron:build:linux  # pacotes Linux em releases/
-```
+Carregamento sob demanda: os jogadores externos são carregados somente quando necessário, evitando incorporar todos os conteúdos durante a abertura da aplicação.
 
-Os instaladores prontos estão na página de releases:
-**[v0.1.0](https://github.com/sleep10dev/Clickjogos-Recomp/releases/tag/v0.1.0)**.
+Identificação de disponibilidade: diferenciação entre jogos que possuem arquivos locais e aqueles que dependem de plataformas externas.
 
-| Arquivo | Tamanho | Situação |
-| --- | --- | --- |
-| `ClickJogosReborn-0.1.0-win-x64.exe` | 377 MB | instalador NSIS (não assinado) |
-| `ClickJogosReborn-0.1.0-linux-x64.tar.gz` | 388 MB | pacote portátil Linux |
-| `ClickJogosReborn-0.1.0-android.apk` | 262 MB | APK debug (`minSdk 26`) |
+Interface responsiva: adaptação a diferentes tamanhos de tela e dispositivos.
 
-O **AppImage** precisa ser gerado em Linux: no Windows o `appimagetool` falha ao criar
-symlinks (`EPERM`). Em Linux, `npm run electron:build:linux` gera os dois formatos.
+🌐 Experiência offline
 
-O aplicativo instalado guarda os pacotes de jogo em
-`%APPDATA%\Click Jogos Reborn\games` (Windows) ou `~/.config/Click Jogos Reborn/games`
-(Linux). O menu **Arquivo → Abrir pasta de jogos** leva direto para lá.
+Um dos principais objetivos do projeto é oferecer uma experiência que não dependa constantemente de uma conexão com a internet.
 
-### Android
+A interface, o catálogo, as categorias, as capas, a pesquisa, os favoritos e o histórico funcionam localmente.
 
-```bash
-npm run android:sync   # build + copia as capas + sincroniza o projeto
-npm run android:apk    # APK de depuração
-```
+A aplicação também possui suporte a armazenamento em cache e tecnologias de funcionamento offline, permitindo acessar seus principais recursos mesmo sem conexão.
 
-Requisitos: JDK 21 e Android SDK (platform 34+). O script `tools/build-android.mjs`
-procura os dois automaticamente e explica o que falta se não encontrar.
+Entretanto, existe uma limitação importante no conteúdo atual: o espelho original disponibilizou as páginas e informações dos jogos, mas não trouxe os arquivos executáveis dos títulos.
 
----
+Por esse motivo, os jogos que ainda não possuem pacotes locais dependem de suas respectivas plataformas de origem e precisam de conexão com a internet.
 
-## Estrutura
+O projeto possui uma estrutura preparada para receber jogos locais, incluindo títulos HTML5 e jogos Flash compatíveis com o emulador Ruffle.
 
-```
-app/                  aplicação (Vite + JavaScript modular, sem framework)
-  index.html
-  src/
-    core/             catálogo, busca, armazenamento, rotas, fontes de jogo
-    ui/               cabeçalho, cards, seções, player, gaveta, ícones
-    pages/            home, categoria, jogo, busca, favoritos, recentes, sobre
-    styles/           tokens, base, layout, componentes, páginas
-  public/
-    data/             catálogo gerado (JSON)
-    fonts/            Inter (subset latino) para uso offline
-    sw.js             service worker
-electron/             shell desktop (main + preload)
-android/              projeto Capacitor (gerado)
-tools/                geradores e empacotadores
-tests/                testes de unidade, de interface e do shell desktop
-docs/                 arquitetura, catálogo e relatório de testes
-```
+🖥️ Compatibilidade multiplataforma
 
-O espelho original (`index.html`, `categorias/`, `jogos-*`, `_cdn/`, `_next/`,
-`next-img/`…) **não é modificado por nada aqui**. Ele é apenas lido.
+O Click Jogos Reborn foi desenvolvido pensando na possibilidade de utilizar a plataforma em diferentes dispositivos e sistemas operacionais.
 
----
+Navegador
 
-## Adicionar jogos
+Acesso por navegadores modernos.
 
-Basta criar a pasta do pacote seguindo a convenção:
+Interface responsiva.
 
-```
-games/<categoria>/<slug>/index.html        → HTML5
-games/<categoria>/<slug>/jogo.swf          → Flash (via Ruffle)
-games/<categoria>/<slug>/game.json         → metadados opcionais
-```
+Recursos de navegação e catálogo disponíveis localmente.
 
-O identificador precisa ser o mesmo da ficha (`<categoria>/<slug>`). Ao recarregar,
-o jogo passa a abrir sem internet, é marcado como “Disponível offline” e entra em
-favoritos/recentes como os demais.
+Suporte a funcionamento offline da interface.
 
-Detalhes, incluindo jogos novos que não existem no espelho, em
-[docs/ADICIONAR-JOGOS.md](docs/ADICIONAR-JOGOS.md).
+Windows
 
----
+Aplicação independente para desktop.
 
-## Como o catálogo é gerado
+Interface integrada em uma janela própria.
 
-`tools/build-catalog.mjs` lê o `__NEXT_DATA__` de cada página do espelho — o mesmo
-JSON que o site original embutia — e produz:
+Armazenamento local dos dados e pacotes de jogos.
 
-| Arquivo | Tamanho | Uso |
-| --- | --- | --- |
-| `catalog.json` | ~18 MB | arquivo completo, para auditoria e ferramentas |
-| `catalog.index.json` | ~1,7 MB | abertura do app (id, título, categoria, capa) |
-| `catalog.search.json` | ~2,3 MB | busca por descrição (carregado sob demanda) |
-| `games/<categoria>.json` | ~300 KB cada | ficha completa na página do jogo |
-| `categories.json` / `home.json` | pequenos | navegação, destaques e banners |
-| `audit-report.json` | pequeno | contagens, fontes e problemas encontrados |
+Distribuição em formato de instalador.
 
-Nada é inventado: título, descrição, categoria, classificação, data e endereço vêm do
-que estava publicado. Campos ausentes ficam nulos e aparecem como ausentes na interface.
+Linux
 
----
+Versão desktop baseada em Electron.
 
-## Limitações conhecidas (verificadas, não supostas)
+Pacote portátil para sistemas Linux compatíveis.
 
-1. **Jogos exigem internet hoje.** Sem arquivos locais, só o iframe do portal funciona.
-2. **Yandex Games (5.769 títulos) pode recusar incorporação** em domínio diferente —
-   o player detecta a falha, explica e oferece “Abrir no navegador”.
-3. **Flash** executa pelo Ruffle já incluído em `dist/vendor/ruffle` (30 MB). O caminho
-   foi validado com um SWF sintético; jogos reais com ActionScript complexo podem falhar
-   e o player mostra o erro do Ruffle em vez de tela preta.
-4. **Blog, FAQ e páginas institucionais** do site original ficaram fora do app.
-5. **APK grande:** o pacote Android embute as capas (~220 MB) para funcionar offline.
+Estrutura preparada para distribuição em diferentes formatos.
 
----
+Android
 
-## Direitos autorais
+Aplicação desenvolvida com suporte ao ecossistema Android.
 
-Projeto de **preservação digital, sem fins comerciais**. Jogos, marcas, imagens e
-textos pertencem aos seus autores, estúdios e portais de origem. O catálogo apenas
-registra o que já estava público; nenhum conteúdo foi redistribuído publicamente.
-Verifique as permissões de cada título antes de qualquer publicação.
+Distribuição em formato APK.
+
+Interface adaptada para dispositivos móveis.
+
+Recursos locais integrados ao aplicativo.
+
+🎨 Interface e identidade visual
+
+A proposta visual procura equilibrar nostalgia e modernidade.
+
+A navegação mantém a essência dos antigos portais de jogos, mas apresenta uma estrutura mais organizada, com páginas dedicadas, categorias, capas, informações individuais e ferramentas de pesquisa.
+
+A interface foi projetada para facilitar o acesso ao catálogo, reduzir etapas desnecessárias e proporcionar uma experiência consistente entre as diferentes plataformas.
+
+🕹️ Compatibilidade com jogos
+
+A plataforma possui uma estrutura de carregamento capaz de identificar diferentes fontes de jogos.
+
+Entre as tecnologias e plataformas encontradas no catálogo estão:
+
+Yandex Games.
+
+Playgama.
+
+GameMonetize.
+
+InLogic.
+
+GameDistribution.
+
+Jogos HTML5.
+
+Jogos Flash, por meio do Ruffle.
+
+A compatibilidade depende das características de cada título e das permissões oferecidas por sua plataforma de origem.
+
+Alguns portais podem impedir a incorporação de seus jogos em aplicações externas. Nesses casos, a plataforma identifica a limitação e oferece a possibilidade de abrir o jogo diretamente no navegador.
+
+📊 Estado atual do projeto
+
+O projeto já possui sua estrutura principal implementada e passou por testes de funcionamento.
+
+Componente
+
+Situação
+
+Catálogo de jogos
+
+Implementado
+
+7.208 títulos catalogados
+
+Disponível
+
+55 categorias
+
+Implementadas
+
+Capas locais
+
+Disponíveis
+
+Sistema de pesquisa
+
+Implementado
+
+Favoritos e histórico
+
+Implementados
+
+Tela cheia
+
+Implementada
+
+Carregamento sob demanda
+
+Implementado
+
+Interface offline
+
+Implementada
+
+Suporte ao Ruffle
+
+Integrado
+
+Versão Windows
+
+Construída e testada
+
+Versão Linux
+
+Construída e testada
+
+Versão Android
+
+APK gerado
+
+Execução offline dos jogos
+
+Depende de arquivos locais
+
+Transparência sobre o conteúdo
+
+Apesar de possuir mais de 7.200 jogos catalogados, o projeto ainda não dispõe dos arquivos locais desses títulos.
+
+O catálogo representa os jogos identificados no espelho original, e não uma coleção de 7.208 jogos executáveis e disponíveis offline.
+
+Essa distinção é importante para apresentar corretamente o estado atual do desenvolvimento e evitar expectativas incorretas.
+
+🔧 Tecnologias utilizadas
+
+O projeto utiliza tecnologias modernas para garantir compatibilidade, organização e possibilidade de expansão.
+
+HTML5, CSS3 e JavaScript: estrutura e interface da aplicação.
+
+Vite: ferramenta de desenvolvimento e compilação.
+
+Electron: integração com Windows e Linux.
+
+Capacitor: integração com Android.
+
+Gradle: construção do aplicativo Android.
+
+Ruffle: emulação de jogos Flash compatíveis.
+
+Service Worker: suporte ao funcionamento offline e armazenamento em cache.
+
+LocalStorage: persistência de favoritos e histórico.
+
+A arquitetura modular permite evoluir os recursos da plataforma sem comprometer o espelho original.
+
+🏗️ Preservação do conteúdo original
+
+O projeto utiliza um espelho local das páginas do Click Jogos como fonte para reconstruir o catálogo.
+
+As informações disponíveis são extraídas e organizadas em uma estrutura própria, preservando dados como títulos, descrições, categorias, classificações e endereços de origem.
+
+O espelho original permanece intacto: a aplicação utiliza seu conteúdo como referência, sem modificar os arquivos originais.
+
+🚀 Objetivos futuros
+
+O desenvolvimento do Click Jogos Reborn busca ampliar gradualmente as possibilidades da plataforma.
+
+Entre os objetivos estão:
+
+Ampliar a disponibilidade de jogos com arquivos locais.
+
+Expandir a compatibilidade com diferentes formatos de jogos.
+
+Melhorar a experiência em dispositivos móveis.
+
+Aprimorar a compatibilidade com diferentes distribuições Linux.
+
+Continuar refinando a interface e a navegação.
+
+Melhorar os mecanismos de armazenamento e gerenciamento de conteúdo.
+
+Expandir os recursos de preservação digital.
+
+⚖️ Direitos autorais e créditos
+
+O Click Jogos Reborn é um projeto independente, sem fins comerciais, desenvolvido com finalidade de preservação digital e reconstrução da experiência de navegação.
+
+O projeto não possui associação oficial, parceria ou vínculo comercial com o Click Jogos.
+
+Todas as marcas, jogos, imagens, personagens e demais conteúdos pertencem aos seus respectivos autores, desenvolvedores, estúdios e proprietários.
+
+A utilização, redistribuição ou publicação de conteúdos de terceiros deve respeitar os direitos autorais e as permissões de seus respectivos titulares.
+
+Click Jogos Reborn — preservando a nostalgia, reconstruindo a experiência e preparando os jogos clássicos para o futuro.
