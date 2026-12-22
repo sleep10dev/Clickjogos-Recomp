@@ -1,0 +1,23 @@
+{
+  "appId": "br.com.clickjogos.reborn",
+  "appName": "Click Jogos Reborn",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#2e323d",
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#2e323d",
+      "showSpinner": false
+    }
+  }
+}

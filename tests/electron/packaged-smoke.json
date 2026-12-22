@@ -1,0 +1,11 @@
+{
+ "cards": 140,
+ "title": "Click Jogos Reborn — os melhores jogos online",
+ "headerText": "ok",
+ "dataLoaded": "ok",
+ "url": "cjapp://app/index.html#/",
+ "errors": [],
+ "logs": [],
+ "version": "0.1.0",
+ "electron": "45.8.2"
+}

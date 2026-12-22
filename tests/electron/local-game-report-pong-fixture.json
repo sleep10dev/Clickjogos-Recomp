@@ -1,0 +1,22 @@
+{
+ "title": "Pong de Teste",
+ "pill": "Disponível offline",
+ "hasPlay": true,
+ "notice": "Disponível offline. Este jogo está armazenado localmente e não precisa de conexã",
+ "iframeSrc": "cjgame://local/jogos-classicos/pong-fixture/index.html",
+ "rufflePlayer": false,
+ "ruffleSrc": null,
+ "ruffleApi": "undefined",
+ "loadingVisible": false,
+ "errorPanel": false,
+ "errorTitle": null,
+ "offlineTarget": true,
+ "playerRect": null,
+ "playerTag": null,
+ "shadow": "sem shadow",
+ "stageHtml": "<iframe src=\"cjgame://local/jogos-classicos/pong-fixture/index.html\" title=\"Pong de Teste\" allow=\"autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write; encrypted-media; picture-in-picture\" allowfullscreen=\"\" referrerpoli",
+ "errors": [],
+ "logs": [
+  "warning: Allow attribute will take precedence over 'allowfullscreen'."
+ ]
+}

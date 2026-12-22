@@ -1,0 +1,12 @@
+{
+ "title": "Pong de Teste",
+ "pill": "Disponível offline",
+ "hasPlay": true,
+ "notice": "Disponível offline. Este jogo está armazenado localmente e não precisa de conexã",
+ "iframeSrc": "cjgame://local/jogos-classicos/pong-fixture/index.html",
+ "loadingVisible": false,
+ "errorPanel": false,
+ "errorTitle": null,
+ "offlineTarget": true,
+ "errors": []
+}

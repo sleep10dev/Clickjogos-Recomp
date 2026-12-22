@@ -1,0 +1,20 @@
+{
+  "name": "Click Jogos Reborn",
+  "short_name": "Click Jogos",
+  "description": "Catálogo clássico do Click Jogos reconstruído para funcionar offline no navegador, no desktop e no Android.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#2e323d",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

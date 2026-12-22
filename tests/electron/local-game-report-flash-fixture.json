@@ -1,0 +1,27 @@
+{
+ "title": "Flash de Teste (SWF mínimo)",
+ "pill": "Disponível offline",
+ "hasPlay": true,
+ "notice": "Disponível offline. Este jogo está armazenado localmente e não precisa de conexã",
+ "iframeSrc": null,
+ "rufflePlayer": true,
+ "ruffleSrc": "cjgame://local/jogos-classicos/flash-fixture/jogo.swf",
+ "ruffleApi": "object",
+ "loadingVisible": false,
+ "errorPanel": false,
+ "errorTitle": null,
+ "offlineTarget": true,
+ "playerRect": {
+  "w": 1206,
+  "h": 601
+ },
+ "playerTag": "RUFFLE-PLAYER",
+ "shadow": "<style>:host{all:initial;pointer-events:inherit;--ruffle-blue:#37528c;--ruffle-blue-dark:#253559;--ruffle-orange:#ffad33;--modal-background:#fafafa;--modal-foreground-rgb:0, 0, 0;--modal-foreground-filter:none;display:inline-block;font-family:Arial,sans-serif;height:400px;letter-spacing:.4px;position:relative;touch-action:none;-webkit-user-select:none;-moz-user-select:none;user-select:none;width:5",
+ "stageHtml": "<ruffle-player data-swf=\"cjgame://local/jogos-classicos/flash-fixture/jogo.swf\" style=\"width: 100%; height: 100%; display: block;\"></ruffle-player>",
+ "errors": [],
+ "logs": [
+  "info: %cINFO%c web/src/lib.rs:1388%c Ruffle WASM module has been initialized color: whitesmoke; background: #444 color: gray; font-style: italic color: inherit",
+  "info: %cNew Ruffle instance created (Version: 0.8.0 | WebAssembly extensions: ON | Used renderer: wgpu-webgl) background: #37528C; color: #FFAD33",
+  "info: Loading SWF file cjgame://local/jogos-classicos/flash-fixture/jogo.swf"
+ ]
+}

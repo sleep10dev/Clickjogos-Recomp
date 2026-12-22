@@ -1,0 +1,926 @@
+{
+  "generatedAt": "2026-12-22T01:01:18.345Z",
+  "durationMs": 11286,
+  "totals": {
+    "games": 7208,
+    "categories": 55,
+    "otherPages": 6,
+    "withoutThumbnail": 7,
+    "withoutSource": 0,
+    "withoutCategory": 0,
+    "withoutDescription": 143
+  },
+  "sources": {
+    "inlogic": 207,
+    "playgama": 792,
+    "yandex": 5769,
+    "gamerina": 14,
+    "gamemonetize": 284,
+    "gamedistribution": 95,
+    "gamearter": 19,
+    "digitap": 2,
+    "external": 24,
+    "retrogames": 2
+  },
+  "formats": {
+    "html5": 7208
+  },
+  "problems": [
+    {
+      "route": "/jogos-arcade/angry-boss-2",
+      "issue": "duplicate-title",
+      "detail": "angry boss"
+    },
+    {
+      "route": "/jogos-arcade/big-hunter-2",
+      "issue": "duplicate-title",
+      "detail": "big hunter"
+    },
+    {
+      "route": "/jogos-arcade/bomber-2",
+      "issue": "duplicate-title",
+      "detail": "bomber"
+    },
+    {
+      "route": "/jogos-arcade/brick-breaker-chipi-chipi-chapa-chapa-cat-1",
+      "issue": "duplicate-title",
+      "detail": "brick breaker chipi chipi chapa chapa cat"
+    },
+    {
+      "route": "/jogos-arcade/cat-escape-2",
+      "issue": "duplicate-title",
+      "detail": "cat escape"
+    },
+    {
+      "route": "/jogos-arcade/chuck-chicken-the-magic-egg",
+      "issue": "duplicate-title",
+      "detail": "angry chicken"
+    },
+    {
+      "route": "/jogos-arcade/desert-road-2",
+      "issue": "duplicate-title",
+      "detail": "desert road"
+    },
+    {
+      "route": "/jogos-arcade/fruit-master-2",
+      "issue": "duplicate-title",
+      "detail": "fruit master"
+    },
+    {
+      "route": "/jogos-arcade/fruit-master-3",
+      "issue": "duplicate-title",
+      "detail": "fruit master"
+    },
+    {
+      "route": "/jogos-arcade/geometry-dash-hardcore-1",
+      "issue": "duplicate-title",
+      "detail": "geometry dash: hardcore!"
+    },
+    {
+      "route": "/jogos-arcade/geometry-meltdown-2",
+      "issue": "duplicate-title",
+      "detail": "geometry meltdown"
+    },
+    {
+      "route": "/jogos-arcade/gold-miner-classic-2",
+      "issue": "duplicate-title",
+      "detail": "gold miner classic"
+    },
+    {
+      "route": "/jogos-arcade/jelly-shift-3",
+      "issue": "duplicate-title",
+      "detail": "jelly shift"
+    },
+    {
+      "route": "/jogos-arcade/kingdom-defense-3",
+      "issue": "duplicate-title",
+      "detail": "kingdom defense"
+    },
+    {
+      "route": "/jogos-arcade/knife-hit-2",
+      "issue": "duplicate-title",
+      "detail": "knife hit"
+    },
+    {
+      "route": "/jogos-arcade/noob-obby-on-a-bike-1",
+      "issue": "duplicate-title",
+      "detail": "noob: obby on a bike"
+    },
+    {
+      "route": "/jogos-arcade/parkour-block-3d-2",
+      "issue": "duplicate-title",
+      "detail": "parkour block 3d"
+    },
+    {
+      "route": "/jogos-arcade/police-escape-2",
+      "issue": "duplicate-title",
+      "detail": "police escape"
+    },
+    {
+      "route": "/jogos-arcade/stickman-jump-2",
+      "issue": "duplicate-title",
+      "detail": "stickman jump"
+    },
+    {
+      "route": "/jogos-arcade/sushi-rush-2",
+      "issue": "duplicate-title",
+      "detail": "sushi rush"
+    },
+    {
+      "route": "/jogos-arcade/target-hit-3d",
+      "issue": "duplicate-title",
+      "detail": "target hit 3d"
+    },
+    {
+      "route": "/jogos-de-acao/bullet-bender-2",
+      "issue": "duplicate-title",
+      "detail": "bullet bender"
+    },
+    {
+      "route": "/jogos-de-acao/castle-keeper-2",
+      "issue": "duplicate-title",
+      "detail": "castle keeper"
+    },
+    {
+      "route": "/jogos-de-acao/chicken-shoot",
+      "issue": "duplicate-title",
+      "detail": "angry chicken"
+    },
+    {
+      "route": "/jogos-de-acao/draw-joust",
+      "issue": "duplicate-title",
+      "detail": "draw joust!"
+    },
+    {
+      "route": "/jogos-de-acao/hit-villains-2",
+      "issue": "duplicate-title",
+      "detail": "hit villains"
+    },
+    {
+      "route": "/jogos-de-acao/obby-but-you-re-on-a-bike",
+      "issue": "duplicate-title",
+      "detail": "obby but you're on a bike"
+    },
+    {
+      "route": "/jogos-de-acao/obby-tower-of-hell",
+      "issue": "duplicate-title",
+      "detail": "obby: tower of hell"
+    },
+    {
+      "route": "/jogos-de-acao/squid-shooter-2",
+      "issue": "duplicate-title",
+      "detail": "squid shooter"
+    },
+    {
+      "route": "/jogos-de-acao/swat-vs-zombies",
+      "issue": "duplicate-title",
+      "detail": "swat vs zombies"
+    },
+    {
+      "route": "/jogos-de-acao/tank-battle-2",
+      "issue": "duplicate-title",
+      "detail": "tank battle"
+    },
+    {
+      "route": "/jogos-de-acao/tank-wars-2",
+      "issue": "duplicate-title",
+      "detail": "tank wars"
+    },
+    {
+      "route": "/jogos-de-acao/tanks-1990-2",
+      "issue": "duplicate-title",
+      "detail": "tanks 1990"
+    },
+    {
+      "route": "/jogos-de-acao/tiles-hop",
+      "issue": "duplicate-title",
+      "detail": "tiles hop"
+    },
+    {
+      "route": "/jogos-de-acao/tower-defense-3",
+      "issue": "duplicate-title",
+      "detail": "tower defense"
+    },
+    {
+      "route": "/jogos-de-acao/tower-defense-5",
+      "issue": "duplicate-title",
+      "detail": "tower defense"
+    },
+    {
+      "route": "/jogos-de-acao/zombie-killer-2",
+      "issue": "duplicate-title",
+      "detail": "zombie killer"
+    },
+    {
+      "route": "/jogos-de-acao/zombie-shooter-6",
+      "issue": "duplicate-title",
+      "detail": "zombie shooter"
+    },
+    {
+      "route": "/jogos-de-aventura/geometry-rash-2",
+      "issue": "duplicate-title",
+      "detail": "geometry rash"
+    },
+    {
+      "route": "/jogos-de-aventura/racer-fast-furious-2",
+      "issue": "duplicate-title",
+      "detail": "racer fast furious"
+    },
+    {
+      "route": "/jogos-de-aventura/siren-head-2",
+      "issue": "duplicate-title",
+      "detail": "siren head"
+    },
+    {
+      "route": "/jogos-de-caminhao/monster-truck-racing",
+      "issue": "duplicate-title",
+      "detail": "monster truck racing"
+    },
+    {
+      "route": "/jogos-de-carros/f1-racing-2",
+      "issue": "duplicate-title",
+      "detail": "f1 racing"
+    },
+    {
+      "route": "/jogos-de-carros/monster-truck-race-arena-2",
+      "issue": "duplicate-title",
+      "detail": "monster truck race arena"
+    },
+    {
+      "route": "/jogos-de-carros/moto-racer-2",
+      "issue": "duplicate-title",
+      "detail": "moto racer"
+    },
+    {
+      "route": "/jogos-de-carros/mr-bullet-3",
+      "issue": "duplicate-title",
+      "detail": "mr. bullet"
+    },
+    {
+      "route": "/jogos-de-cartas/classic-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "classic solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/freecell-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "freecell solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/golf-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "golf solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/golf-solitaire-3",
+      "issue": "duplicate-title",
+      "detail": "golf solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/klondike-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "klondike solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/klondike-solitaire-3",
+      "issue": "duplicate-title",
+      "detail": "klondike solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/klondike-solitaire-4",
+      "issue": "duplicate-title",
+      "detail": "klondike solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/klondike-solitaire-5",
+      "issue": "duplicate-title",
+      "detail": "klondike solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/scorpion-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "scorpion solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/solitaire-3",
+      "issue": "duplicate-title",
+      "detail": "solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/spider-solitaire-2",
+      "issue": "duplicate-title",
+      "detail": "spider solitaire"
+    },
+    {
+      "route": "/jogos-de-cartas/spider-solitaire-naipes",
+      "issue": "duplicate-title",
+      "detail": "spider solitaire (1, 2, e 4 naipes)"
+    },
+    {
+      "route": "/jogos-de-cassino/blackjack-21-2",
+      "issue": "duplicate-title",
+      "detail": "blackjack 21"
+    },
+    {
+      "route": "/jogos-de-casual/2048-classic-2",
+      "issue": "duplicate-title",
+      "detail": "2048 classic"
+    },
+    {
+      "route": "/jogos-de-casual/balance-3",
+      "issue": "duplicate-title",
+      "detail": "balance"
+    },
+    {
+      "route": "/jogos-de-casual/ball-sort-puzzle-3",
+      "issue": "duplicate-title",
+      "detail": "ball sort puzzle"
+    },
+    {
+      "route": "/jogos-de-casual/balls-and-bricks-2",
+      "issue": "duplicate-title",
+      "detail": "balls and bricks"
+    },
+    {
+      "route": "/jogos-de-casual/basketball-shot",
+      "issue": "duplicate-title",
+      "detail": "basketball shot"
+    },
+    {
+      "route": "/jogos-de-casual/brick-out-2",
+      "issue": "duplicate-title",
+      "detail": "brick out"
+    },
+    {
+      "route": "/jogos-de-casual/bricks-breaker",
+      "issue": "duplicate-title",
+      "detail": "bricks breaker"
+    },
+    {
+      "route": "/jogos-de-casual/builder-2",
+      "issue": "duplicate-title",
+      "detail": "builder"
+    },
+    {
+      "route": "/jogos-de-casual/candy-blast-5",
+      "issue": "duplicate-title",
+      "detail": "candy blast"
+    },
+    {
+      "route": "/jogos-de-casual/classic-tetris-2",
+      "issue": "duplicate-title",
+      "detail": "classic tetris"
+    },
+    {
+      "route": "/jogos-de-casual/color-fall-2",
+      "issue": "duplicate-title",
+      "detail": "color fall"
+    },
+    {
+      "route": "/jogos-de-casual/color-rings-2",
+      "issue": "duplicate-title",
+      "detail": "color rings"
+    },
+    {
+      "route": "/jogos-de-casual/connect-dots-3",
+      "issue": "duplicate-title",
+      "detail": "connect dots"
+    },
+    {
+      "route": "/jogos-de-casual/draw-in-2",
+      "issue": "duplicate-title",
+      "detail": "draw in"
+    },
+    {
+      "route": "/jogos-de-casual/draw-parking-3",
+      "issue": "duplicate-title",
+      "detail": "draw parking"
+    },
+    {
+      "route": "/jogos-de-casual/fish-pin-2",
+      "issue": "duplicate-title",
+      "detail": "fish pin"
+    },
+    {
+      "route": "/jogos-de-casual/geometry-jump-2",
+      "issue": "duplicate-title",
+      "detail": "geometry jump"
+    },
+    {
+      "route": "/jogos-de-casual/happy-glass-3",
+      "issue": "duplicate-title",
+      "detail": "happy glass"
+    },
+    {
+      "route": "/jogos-de-casual/hero-rescue-5",
+      "issue": "duplicate-title",
+      "detail": "hero rescue"
+    },
+    {
+      "route": "/jogos-de-casual/kingdom-defense-4",
+      "issue": "duplicate-title",
+      "detail": "kingdom defense"
+    },
+    {
+      "route": "/jogos-de-casual/knife-hit-3",
+      "issue": "duplicate-title",
+      "detail": "knife hit"
+    },
+    {
+      "route": "/jogos-de-casual/mandala-coloring-book-2",
+      "issue": "duplicate-title",
+      "detail": "mandala coloring book"
+    },
+    {
+      "route": "/jogos-de-casual/merge-blocks",
+      "issue": "duplicate-title",
+      "detail": "merge blocks"
+    },
+    {
+      "route": "/jogos-de-casual/rolling-sky-ball",
+      "issue": "duplicate-title",
+      "detail": "rolling sky ball"
+    },
+    {
+      "route": "/jogos-de-casual/save-the-fish",
+      "issue": "duplicate-title",
+      "detail": "save the fish"
+    },
+    {
+      "route": "/jogos-de-casual/spot-the-difference-2",
+      "issue": "duplicate-title",
+      "detail": "spot the difference"
+    },
+    {
+      "route": "/jogos-de-casual/stickman-jailbreak-2-2",
+      "issue": "duplicate-title",
+      "detail": "stickman jailbreak 2"
+    },
+    {
+      "route": "/jogos-de-casual/stickman-jailbreak-3-2",
+      "issue": "duplicate-title",
+      "detail": "stickman jailbreak 3"
+    },
+    {
+      "route": "/jogos-de-casual/sugar-honeycombs-2",
+      "issue": "duplicate-title",
+      "detail": "sugar honeycombs"
+    },
+    {
+      "route": "/jogos-de-casual/tic-tac-toe-2",
+      "issue": "duplicate-title",
+      "detail": "tic tac toe"
+    },
+    {
+      "route": "/jogos-de-casual/top-burger-2",
+      "issue": "duplicate-title",
+      "detail": "top burger"
+    },
+    {
+      "route": "/jogos-de-corrida/drift-racing",
+      "issue": "duplicate-title",
+      "detail": "drift racing"
+    },
+    {
+      "route": "/jogos-de-corrida/f1-racing-3",
+      "issue": "duplicate-title",
+      "detail": "f1 racing"
+    },
+    {
+      "route": "/jogos-de-corrida/monster-truck-1",
+      "issue": "duplicate-title",
+      "detail": "monster truck"
+    },
+    {
+      "route": "/jogos-de-corrida/planet-taxi",
+      "issue": "duplicate-title",
+      "detail": "planet taxi"
+    },
+    {
+      "route": "/jogos-de-corrida/riding-extreme-1",
+      "issue": "duplicate-title",
+      "detail": "riding extreme"
+    },
+    {
+      "route": "/jogos-de-corrida/speed-racer-4",
+      "issue": "duplicate-title",
+      "detail": "speed racer"
+    },
+    {
+      "route": "/jogos-de-corrida/taxi-driver",
+      "issue": "duplicate-title",
+      "detail": "taxi driver"
+    },
+    {
+      "route": "/jogos-de-corrida/two-cars-2",
+      "issue": "duplicate-title",
+      "detail": "two cars"
+    },
+    {
+      "route": "/jogos-de-escape/dr-psycho-hospital-escape",
+      "issue": "duplicate-title",
+      "detail": "dr. psycho - hospital escape"
+    },
+    {
+      "route": "/jogos-de-esportes/air-hockey-3",
+      "issue": "duplicate-title",
+      "detail": "air hockey"
+    },
+    {
+      "route": "/jogos-de-esportes/boat-racing-2",
+      "issue": "duplicate-title",
+      "detail": "boat racing"
+    },
+    {
+      "route": "/jogos-de-esportes/crossbar-challenge",
+      "issue": "duplicate-title",
+      "detail": "crossbar challenge"
+    },
+    {
+      "route": "/jogos-de-esportes/drag-racing-club",
+      "issue": "duplicate-title",
+      "detail": "drag racing club"
+    },
+    {
+      "route": "/jogos-de-esportes/football-strike-2",
+      "issue": "duplicate-title",
+      "detail": "football strike"
+    },
+    {
+      "route": "/jogos-de-esportes/penalty-kick-target-2",
+      "issue": "duplicate-title",
+      "detail": "penalty kick target"
+    },
+    {
+      "route": "/jogos-de-esportes/racing-cars",
+      "issue": "duplicate-title",
+      "detail": "racing cars"
+    },
+    {
+      "route": "/jogos-de-estacionar/car-parking",
+      "issue": "duplicate-title",
+      "detail": "car parking"
+    },
+    {
+      "route": "/jogos-de-estacionar/draw-parking",
+      "issue": "duplicate-title",
+      "detail": "draw parking"
+    },
+    {
+      "route": "/jogos-de-estacionar/draw-the-car-path",
+      "issue": "duplicate-title",
+      "detail": "draw the car path"
+    },
+    {
+      "route": "/jogos-de-estacionar/jul-parking-simulator",
+      "issue": "duplicate-title",
+      "detail": "jul parking simulator"
+    },
+    {
+      "route": "/jogos-de-estrategia/clash-of-tanks-2",
+      "issue": "duplicate-title",
+      "detail": "clash of tanks"
+    },
+    {
+      "route": "/jogos-de-estrategia/domino-legend",
+      "issue": "duplicate-title",
+      "detail": "domino legend"
+    },
+    {
+      "route": "/jogos-de-estrategia/mergest-kingdom-2",
+      "issue": "duplicate-title",
+      "detail": "mergest kingdom"
+    },
+    {
+      "route": "/jogos-de-estrategia/tower-defense",
+      "issue": "duplicate-title",
+      "detail": "tower defense"
+    },
+    {
+      "route": "/jogos-de-estrategia/tropical-merge-2",
+      "issue": "duplicate-title",
+      "detail": "tropical merge"
+    },
+    {
+      "route": "/jogos-de-fazendas/family-farm",
+      "issue": "duplicate-title",
+      "detail": "family farm"
+    },
+    {
+      "route": "/jogos-de-meninas/funny-shopping-supermarket",
+      "issue": "duplicate-title",
+      "detail": "funny shopping supermarket"
+    },
+    {
+      "route": "/jogos-de-moto/hill-climb-moto",
+      "issue": "duplicate-title",
+      "detail": "hill climb moto"
+    },
+    {
+      "route": "/jogos-de-plataforma/match-arena",
+      "issue": "duplicate-title",
+      "detail": "match arena"
+    },
+    {
+      "route": "/jogos-de-puzzle/2048-linkn-merge",
+      "issue": "duplicate-title",
+      "detail": "2048: link'n merge"
+    },
+    {
+      "route": "/jogos-de-puzzle/2048-x2-merge-blocks-2",
+      "issue": "duplicate-title",
+      "detail": "2048: x2 merge blocks"
+    },
+    {
+      "route": "/jogos-de-puzzle/ball-sort-puzzle",
+      "issue": "duplicate-title",
+      "detail": "ball sort puzzle"
+    },
+    {
+      "route": "/jogos-de-puzzle/block-puzzle",
+      "issue": "duplicate-title",
+      "detail": "block puzzle"
+    },
+    {
+      "route": "/jogos-de-puzzle/bubble-shooter",
+      "issue": "duplicate-title",
+      "detail": "bubble shooter"
+    },
+    {
+      "route": "/jogos-de-puzzle/charge-it",
+      "issue": "duplicate-title",
+      "detail": "charge it!"
+    },
+    {
+      "route": "/jogos-de-puzzle/chess-3",
+      "issue": "duplicate-title",
+      "detail": "chess"
+    },
+    {
+      "route": "/jogos-de-puzzle/diamonds",
+      "issue": "duplicate-title",
+      "detail": "diamonds"
+    },
+    {
+      "route": "/jogos-de-puzzle/domino-battle-2",
+      "issue": "duplicate-title",
+      "detail": "domino battle"
+    },
+    {
+      "route": "/jogos-de-puzzle/gold-miner",
+      "issue": "duplicate-title",
+      "detail": "gold miner"
+    },
+    {
+      "route": "/jogos-de-puzzle/gold-miner-jack",
+      "issue": "duplicate-title",
+      "detail": "gold miner jack"
+    },
+    {
+      "route": "/jogos-de-puzzle/jewel-crush",
+      "issue": "duplicate-title",
+      "detail": "jewel crush"
+    },
+    {
+      "route": "/jogos-de-puzzle/mahjong-2",
+      "issue": "duplicate-title",
+      "detail": "mahjong"
+    },
+    {
+      "route": "/jogos-de-puzzle/parking-space-2",
+      "issue": "duplicate-title",
+      "detail": "parking space"
+    },
+    {
+      "route": "/jogos-de-puzzle/sokoban-2",
+      "issue": "duplicate-title",
+      "detail": "sokoban"
+    },
+    {
+      "route": "/jogos-de-puzzle/sudoku",
+      "issue": "duplicate-title",
+      "detail": "sudoku"
+    },
+    {
+      "route": "/jogos-de-puzzle/sudoku-4",
+      "issue": "duplicate-title",
+      "detail": "sudoku"
+    },
+    {
+      "route": "/jogos-de-puzzle/tic-tac-toe-3",
+      "issue": "duplicate-title",
+      "detail": "tic tac toe"
+    },
+    {
+      "route": "/jogos-de-puzzle/treasure-island",
+      "issue": "duplicate-title",
+      "detail": "treasure island"
+    },
+    {
+      "route": "/jogos-de-puzzle/vega-mix-2-1",
+      "issue": "duplicate-title",
+      "detail": "vega mix 2"
+    },
+    {
+      "route": "/jogos-de-puzzle/word-search",
+      "issue": "duplicate-title",
+      "detail": "word search"
+    },
+    {
+      "route": "/jogos-de-puzzle/word-search-3",
+      "issue": "duplicate-title",
+      "detail": "word search"
+    },
+    {
+      "route": "/jogos-de-puzzle/words-from-words-2",
+      "issue": "duplicate-title",
+      "detail": "words from words"
+    },
+    {
+      "route": "/jogos-de-puzzle/words-of-wonders",
+      "issue": "duplicate-title",
+      "detail": "words of wonders"
+    },
+    {
+      "route": "/jogos-de-simuladores/battle-simulator",
+      "issue": "duplicate-title",
+      "detail": "battle simulator"
+    },
+    {
+      "route": "/jogos-de-simuladores/battle-simulator-2",
+      "issue": "duplicate-title",
+      "detail": "battle simulator"
+    },
+    {
+      "route": "/jogos-de-simuladores/classic-bowling",
+      "issue": "duplicate-title",
+      "detail": "classic bowling"
+    },
+    {
+      "route": "/jogos-de-simuladores/free-kick-football-2",
+      "issue": "duplicate-title",
+      "detail": "free kick football"
+    },
+    {
+      "route": "/jogos-de-simuladores/fun-football-2",
+      "issue": "duplicate-title",
+      "detail": "fun football"
+    },
+    {
+      "route": "/jogos-de-simuladores/god-simulator-1",
+      "issue": "duplicate-title",
+      "detail": "god simulator"
+    },
+    {
+      "route": "/jogos-de-simuladores/hedgies-2",
+      "issue": "duplicate-title",
+      "detail": "hedgies"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/checkers",
+      "issue": "duplicate-title",
+      "detail": "checkers"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/checkers-3",
+      "issue": "duplicate-title",
+      "detail": "checkers"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/chess",
+      "issue": "duplicate-title",
+      "detail": "chess"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/ludo-online-2",
+      "issue": "duplicate-title",
+      "detail": "ludo online"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/match-4",
+      "issue": "duplicate-title",
+      "detail": "match 4"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/snakes-and-ladders-2",
+      "issue": "duplicate-title",
+      "detail": "snakes and ladders"
+    },
+    {
+      "route": "/jogos-de-tabuleiro/world-cup-2018-2",
+      "issue": "duplicate-title",
+      "detail": "world cup 2018"
+    },
+    {
+      "route": "/jogos-de-terror/halloween-puzzle",
+      "issue": "duplicate-title",
+      "detail": "halloween puzzle"
+    },
+    {
+      "route": "/jogos-de-terror/zombies-vs-halloween",
+      "issue": "duplicate-title",
+      "detail": "zombies vs. halloween"
+    },
+    {
+      "route": "/jogos-de-tiro/army-sniper",
+      "issue": "duplicate-title",
+      "detail": "army sniper"
+    },
+    {
+      "route": "/jogos-de-tiro/mr-superfire",
+      "issue": "duplicate-title",
+      "detail": "mr. superfire"
+    },
+    {
+      "route": "/jogos-de-tiro/sniper-shot-bullet-time",
+      "issue": "duplicate-title",
+      "detail": "sniper shot: bullet time"
+    },
+    {
+      "route": "/jogos-de-tiro/sniper-strike",
+      "issue": "duplicate-title",
+      "detail": "sniper strike"
+    },
+    {
+      "route": "/jogos-divertidos/bubble-pop-classic-1",
+      "issue": "duplicate-title",
+      "detail": "bubble pop classic"
+    },
+    {
+      "route": "/jogos-divertidos/colored-water-pin-2",
+      "issue": "duplicate-title",
+      "detail": "colored water & pin"
+    },
+    {
+      "route": "/jogos-divertidos/didi-friends-guess-what",
+      "issue": "duplicate-title",
+      "detail": "angry chicken"
+    },
+    {
+      "route": "/jogos-divertidos/fish-adventure",
+      "issue": "duplicate-title",
+      "detail": "fish adventure"
+    },
+    {
+      "route": "/jogos-divertidos/point-to-point-animals-2",
+      "issue": "duplicate-title",
+      "detail": "point to point animals"
+    },
+    {
+      "route": "/jogos-divertidos/whats-the-difference",
+      "issue": "duplicate-title",
+      "detail": "what's the difference?"
+    },
+    {
+      "route": "/jogos-do-homem-aranha/spidey-man-rescue-online",
+      "issue": "duplicate-title",
+      "detail": "spidey man rescue online"
+    },
+    {
+      "route": "/jogos-do-sonic/sonic-run",
+      "issue": "duplicate-title",
+      "detail": "sonic run"
+    },
+    {
+      "route": "/jogos-infantis/cars-coloring-pages",
+      "issue": "duplicate-title",
+      "detail": "cars coloring pages"
+    },
+    {
+      "route": "/jogos-infantis/coloring-book-2",
+      "issue": "duplicate-title",
+      "detail": "coloring book"
+    },
+    {
+      "route": "/jogos-infantis/real-jungle-animals-hunting",
+      "issue": "duplicate-title",
+      "detail": "real jungle animals hunting"
+    },
+    {
+      "route": "/jogos-infantis/rock-paper-scissors",
+      "issue": "duplicate-title",
+      "detail": "rock paper scissors"
+    },
+    {
+      "route": "/jogos-infantis/spot-the-difference-4",
+      "issue": "duplicate-title",
+      "detail": "spot the difference"
+    },
+    {
+      "route": "/jogos-infantis/supermarket-2",
+      "issue": "duplicate-title",
+      "detail": "supermarket"
+    },
+    {
+      "route": "/jogos-io/tank-io",
+      "issue": "duplicate-title",
+      "detail": "tank.io"
+    }
+  ],
+  "problemCount": 179
+}

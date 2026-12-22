@@ -1,0 +1,51 @@
+appId: br.com.clickjogos.reborn
+productName: Click Jogos Reborn
+copyright: Projeto de preservação digital sem fins comerciais
+
+directories:
+  output: releases
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - '!**/*.map'
+
+# O espelho tem ~220 MB de imagens: fica fora do asar para não pesar o boot.
+asar: true
+asarUnpack:
+  - dist/mirror/**/*
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ClickJogosReborn-${version}-win-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Click Jogos Reborn
+  deleteAppDataOnUninstall: false
+
+linux:
+  icon: build/icon.png
+  executableName: clickjogos-reborn
+  syncDesktopName: true
+  target:
+    - AppImage
+    - tar.gz
+  category: Game
+  synopsis: Catálogo clássico do Click Jogos, offline
+  desktop:
+    entry:
+      Name: Click Jogos Reborn
+      Comment: Catálogo clássico do Click Jogos reconstruído
+      Categories: Game;Network;
+  artifactName: ClickJogosReborn-${version}-linux-x64.${ext}

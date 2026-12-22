@@ -1,0 +1,22 @@
+{
+ "title": "3D Fusion",
+ "pill": "Somente online",
+ "hasPlay": true,
+ "notice": "Este jogo ainda depende de internet. Ele é servido por Playgama e não possui pac",
+ "iframeSrc": "https://playgama.com/export/game/256182?clid=5495079",
+ "rufflePlayer": false,
+ "ruffleSrc": null,
+ "ruffleApi": "undefined",
+ "loadingVisible": false,
+ "errorPanel": true,
+ "errorTitle": "O jogo demorou demais para responder",
+ "offlineTarget": true,
+ "playerRect": null,
+ "playerTag": null,
+ "shadow": "sem shadow",
+ "stageHtml": "<img class=\"game-stage__cover\" src=\"./mirror/_cdn/cj.ibxk.com.br/2024/03/08/08163600935876.webp\" alt=\"\" referrerpolicy=\"no-referrer\"><iframe src=\"https://playgama.com/export/game/256182?clid=5495079\" title=\"3D Fusion\" allow=\"autoplay; fulls",
+ "errors": [],
+ "logs": [
+  "warning: Allow attribute will take precedence over 'allowfullscreen'."
+ ]
+}

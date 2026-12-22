@@ -1,0 +1,48 @@
+{
+  "name": "clickjogos-reborn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Click Jogos Reborn — reconstrução offline-first da experiência clássica do Click Jogos",
+  "author": {
+    "name": "Click Jogos Reborn (projeto de preservação digital)"
+  },
+  "main": "electron/main.cjs",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "catalog": "node tools/build-catalog.mjs",
+    "assets": "node tools/prepare-assets.mjs",
+    "local-games": "node tools/scan-local-games.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "build:full": "vite build && node tools/prepare-assets.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/unit/",
+    "test:ui": "node tests/ui/ui-tests.mjs",
+    "electron:dev": "vite build && node tools/prepare-assets.mjs --quick && electron electron/main.cjs",
+    "electron:build:win": "vite build && node tools/prepare-assets.mjs && electron-builder --win --config electron-builder.yml",
+    "electron:build:linux": "vite build && node tools/prepare-assets.mjs && electron-builder --linux --config electron-builder.yml",
+    "android:sync": "vite build && node tools/prepare-assets.mjs && cap sync android",
+    "android:apk": "npm run android:sync && node tools/build-android.mjs debug",
+    "android:release": "npm run android:sync && node tools/build-android.mjs release",
+    "test:electron": "node tests/electron/smoke.cjs",
+    "test:local": "node tests/electron/local-game-test.cjs pong-fixture",
+    "verify": "node --test tests/unit/ && node tests/ui/ui-tests.mjs",
+    "test:local:flash": "node tests/electron/local-game-test.cjs flash-fixture"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@ruffle-rs/ruffle": "^0.8.0"
+  },
+  "desktopName": "clickjogos-reborn.desktop"
+}
