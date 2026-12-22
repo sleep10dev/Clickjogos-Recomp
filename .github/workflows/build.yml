@@ -116,11 +116,23 @@ jobs:
           cp -r mirror/. .
       - name: Sincronizar com o projeto Android
         run: npx vite build && node tools/prepare-assets.mjs && npx cap copy android
+      - name: Cache do Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          for tentativa in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon && break
+            echo "tentativa $tentativa falhou (o Maven Central limita requisições); repetindo em 30s"
+            sleep 30
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
