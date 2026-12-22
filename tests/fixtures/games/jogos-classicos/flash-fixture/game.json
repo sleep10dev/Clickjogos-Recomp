@@ -1,0 +1,9 @@
+{
+  "title": "Flash de Teste (SWF mínimo)",
+  "category": "jogos-classicos",
+  "description": "SWF de 30 bytes gerado para validar a execucao via Ruffle. Fundo azul, um quadro, sem interacao.",
+  "format": "flash",
+  "entry": "jogo.swf",
+  "credits": "Fixture de teste do Click Jogos Reborn",
+  "license": "Uso livre (gerado pelo projeto)"
+}

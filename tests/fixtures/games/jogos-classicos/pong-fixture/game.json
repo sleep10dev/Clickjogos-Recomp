@@ -1,0 +1,9 @@
+{
+  "title": "Pong de Teste",
+  "category": "jogos-classicos",
+  "description": "Jogo de exemplo criado para validar o carregamento de pacotes locais e o funcionamento offline. Não faz parte do catálogo histórico.",
+  "format": "html5",
+  "entry": "index.html",
+  "credits": "Fixture de teste do Click Jogos Reborn",
+  "license": "Uso livre (código original do projeto)"
+}
