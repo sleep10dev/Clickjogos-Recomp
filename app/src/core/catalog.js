@@ -18,6 +18,7 @@ const cache = {
   categories: null,
   home: null,
   local: null,
+  controls: null,
   sources: null,
   sourcesGeneratedAt: null,
   details: new Map(),
@@ -120,6 +121,19 @@ export const catalog = {
       const data = await fetchJson(`${DATA_BASE}/local-games.json`, { optional: true }).catch(() => null);
       cache.local = { ...(data?.games || {}), ...merged };
       return cache.local;
+    });
+  },
+
+  /**
+   * Perfis de controles na tela (tools/build-controls.mjs).
+   * Opcional: sem o arquivo, nenhum jogo recebe pad automaticamente.
+   */
+  async loadControls() {
+    if (cache.controls !== null) return cache.controls;
+    return withPending('controls', async () => {
+      const data = await fetchJson(`${DATA_BASE}/controls.json`, { optional: true }).catch(() => null);
+      cache.controls = data?.games || {};
+      return cache.controls;
     });
   },
 

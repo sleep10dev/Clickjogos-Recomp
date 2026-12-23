@@ -28,6 +28,8 @@ const DEFAULT_SETTINGS = {
   heroAutoplay: true,
   showRecentRow: true,
   compactGrid: false,
+  onScreenControls: true,
+  keepAwake: true,
 };
 
 const state = {

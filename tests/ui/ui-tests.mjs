@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(HERE, '..', '..');
 const SHOTS = path.join(HERE, 'screenshots');
 const args = process.argv.slice(2);
 const url = (args.find((arg) => arg.startsWith('--url=')) || '--url=http://127.0.0.1:5178').split('=')[1];
@@ -133,6 +134,66 @@ async function main() {
   check('histórico registra o jogo aberto', Boolean(recentStored) && recentStored.includes('3d-fusion'), recentStored?.slice(0, 70));
   const loadingVisible = await page.locator('[data-role="loading"]').isVisible().catch(() => false);
   check('estado de carregamento aparece sem travar a página', loadingVisible);
+
+  // 9b. Controles na tela: sem app Android, nada é montado
+  const semPad = await page.locator('.gamepad').count();
+  check('navegador comum não ganha controles na tela', semPad === 0, `${semPad} pads`);
+
+  // 9c. Simula a ponte nativa e confere os controles do jogo documentado
+  let alvoControles = null;
+  try {
+    const mapa = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'dist', 'data', 'controls.json'), 'utf8'));
+    const candidatos = Object.entries(mapa.games || {}).filter(([, v]) => v.confidence === 'documented' && v.keys?.includes('Space'));
+    alvoControles = candidatos[0] ? { id: candidatos[0][0], ...candidatos[0][1] } : null;
+  } catch (error) {
+    check('mapa de controles disponível', false, String(error?.message || error));
+  }
+
+  if (alvoControles) {
+    await page.addInitScript(() => {
+      window.__cjForceNative = true;
+      window.__cjKeys = [];
+      window.__cjGameKeys = {
+        key: async ({ name, down }) => { window.__cjKeys.push(`${name}:${down ? 'down' : 'up'}`); },
+        awake: async () => {},
+      };
+    });
+    // Recarrega de verdade: mudar só o hash não reinicia o app nem roda o init script.
+    await page.goto('about:blank');
+    await page.goto(`${url}/#/jogo/${alvoControles.id}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#btn-jogar', { timeout: 20000 });
+    await page.locator('#btn-jogar').click({ force: true });
+    const pad = page.locator('.gamepad');
+    await pad.waitFor({ timeout: 8000 }).catch(() => {});
+    const temPad = await pad.count();
+    const layout = temPad ? await pad.getAttribute('data-layout') : null;
+    check('app Android monta os controles na tela', temPad === 1, `${alvoControles.id} · layout ${layout}`);
+
+    const botoes = temPad ? await page.locator('.gamepad__btn').count() : 0;
+    check('controles têm D-pad e botões', botoes >= 5, `${botoes} botões`);
+
+    const espaco = page.locator('.gamepad__btn[data-key="Space"]');
+    if (await espaco.count()) {
+      await espaco.dispatchEvent('pointerdown', { pointerId: 11, isPrimary: true });
+      await page.waitForTimeout(80);
+      await espaco.dispatchEvent('pointerup', { pointerId: 11, isPrimary: true });
+      await page.waitForTimeout(120);
+      const teclas = await page.evaluate(() => window.__cjKeys || []);
+      check('botão envia keydown e keyup para o WebView', teclas.includes('SPACE:down') && teclas.includes('SPACE:up'), teclas.join(' '));
+    } else {
+      check('botão de ação presente', false, 'sem botão Space');
+    }
+
+    const btnPad = page.locator('[data-action="pad"]');
+    check('barra tem botão de controles', (await btnPad.count()) === 1);
+    await btnPad.click({ force: true });
+    await page.waitForTimeout(250);
+    const oculto = await pad.evaluate((node) => node.classList.contains('is-hidden')).catch(() => null);
+    check('botão da barra oculta os controles', oculto === true, String(oculto));
+    await page.screenshot({ path: path.join(SHOTS, '05b-controles.png') });
+
+    await page.addInitScript(() => { window.__cjForceNative = false; });
+  }
 
   // 10. Offline: interface continua de pé
   await context.setOffline(true);

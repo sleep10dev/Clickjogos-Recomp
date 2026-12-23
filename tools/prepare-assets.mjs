@@ -12,6 +12,7 @@
  *   node tools/prepare-assets.mjs --no-ruffle     # não copia o Ruffle
  */
 import { promises as fs } from 'node:fs';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -97,6 +98,16 @@ async function setSize(dir) {
   return { total, files };
 }
 
+/** Gera data/controls.json (perfis de controles na tela) a partir do catálogo. */
+async function buildControls() {
+  const script = path.join(ROOT, 'tools', 'build-controls.mjs');
+  await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script], { stdio: 'inherit' });
+    child.on('error', reject);
+    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`build-controls saiu com ${code}`))));
+  });
+}
+
 async function main() {
   const started = Date.now();
   console.log('› Preparando recursos para dist/mirror…');
@@ -173,6 +184,8 @@ async function main() {
       console.log(`  vendor/ruffle pronto (${copiedRuffle} arquivos)`);
     }
   }
+
+  await buildControls();
 
   const size = await setSize(MIRROR);
   console.log(`\n› Recursos prontos em ${((Date.now() - started) / 1000).toFixed(1)}s`);

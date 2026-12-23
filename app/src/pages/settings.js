@@ -90,6 +90,8 @@ export async function renderSettings(root) {
       ]),
       offlineBox,
       h('div.settings-list', null, [
+        switchRow('Controles na tela', 'Mostra D-pad e botões nos jogos que dependem de teclado. Vale para o app Android e para pacotes locais.', 'onScreenControls'),
+        switchRow('Manter a tela ligada', 'Evita que o aparelho apague a tela durante a partida.', 'keepAwake'),
         switchRow('Selo de plataforma nos cards', 'Mostra um selo quando o jogo já está disponível offline.', 'showPlatformBadges'),
         switchRow('Banner automático na home', 'Alterna os destaques da página inicial sozinho.', 'heroAutoplay'),
         switchRow('Mostrar “Continue jogando”', 'Exibe seus últimos jogos direto na home.', 'showRecentRow'),

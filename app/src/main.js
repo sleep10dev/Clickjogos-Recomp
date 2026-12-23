@@ -20,6 +20,7 @@ import { renderCategories } from './pages/categories.js';
 import { renderSettings } from './pages/settings.js';
 import { renderAbout } from './pages/about.js';
 import { renderNotFound } from './pages/notfound.js';
+import { installBackHandler, isNativeApp } from './core/native.js';
 
 const main = document.getElementById('conteudo');
 const headerRoot = document.getElementById('cabecalho');
@@ -50,6 +51,10 @@ async function getCategories() {
 const header = mountHeader(headerRoot, {
   onOpenMenu: async () => openDrawer(await getCategories()),
 });
+
+// No APK, o botão "voltar" do sistema passa a navegar no app antes de fechar.
+installBackHandler({ closeDrawer });
+if (isNativeApp()) document.documentElement.classList.add('is-native-app');
 
 function mountFooter() {
   footerRoot.replaceChildren(

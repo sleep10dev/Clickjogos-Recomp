@@ -216,6 +216,44 @@ LocalStorage: persistência de favoritos e histórico.
 
 A arquitetura modular permite evoluir os recursos da plataforma sem comprometer o espelho original.
 
+# 🕹️ Controles na tela (Android)
+
+Boa parte dos jogos do catálogo foi feita para teclado, e no celular não existe teclado físico. Por isso o app passou a oferecer controles na tela para esses jogos.
+
+A classificação é gerada a partir do próprio catálogo (`tools/build-controls.mjs` → `data/controls.json`) e tem dois níveis de confiança:
+
+Documentado: a ficha do jogo descreve as teclas (setas, WASD, barra de espaço, Shift, Ctrl, Enter). O pad usa exatamente essas teclas.
+
+Sugerido: o jogo é de um gênero de movimento (corrida, tiro, ação, aventura) mas a ficha não descreve as teclas. O pad aparece mais discreto e pode ser desligado.
+
+Layouts disponíveis:
+
+D-pad + ação, para plataforma, corrida e ação em geral.
+
+D-pad + duas ações, para jogos com correr, frear ou habilidade.
+
+D-pad + três ações, para tiro com mira ou poder.
+
+Dois D-pads, para dois jogadores no mesmo aparelho (setas de um lado, WASD do outro).
+
+D-pad + confirmar, com Enter e Esc para menus e jogos de turno.
+
+D-pad + atalhos, com números de 1 a 9.
+
+Como as teclas chegam ao jogo: os jogos rodam em iframes de outros portais, então nenhum evento sintético do JavaScript alcança a página do jogo. No APK, o pad conversa com um plugin nativo (`GameKeys`) que entrega a tecla ao WebView via `dispatchKeyEvent` — o mesmo caminho de um teclado físico, que chega ao frame com foco. No navegador e no desktop, os controles só aparecem para pacotes locais (Flash/Ruffle ou HTML5 da própria pasta `games/`), então a experiência original não muda.
+
+Cuidados implementados: cada botão tem ponteiro próprio (direção + ação juntas, e dois jogadores), todas as teclas são soltas ao perder o foco, trocar de aba ou esconder os controles, e a visibilidade escolhida por jogo fica salva no aparelho.
+
+# 🔧 Outras melhorias do app Android
+
+Botão "voltar" do sistema navega dentro do app (sai da tela cheia, fecha o menu, volta uma rota) antes de fechar.
+
+Tela permanece ligada durante a partida (pode ser desligado nas configurações).
+
+Controles na tela ligados/desligados nas configurações e por jogo, no botão "Controles" da barra do jogo.
+
+Versão do app sincronizada com a versão do projeto (versionCode 2 / versionName 0.2.0).
+
 # 🏗️ Preservação do conteúdo original
 
 O projeto utiliza um espelho local das páginas do Click Jogos como fonte para reconstruir o catálogo.

@@ -10,8 +10,12 @@
 
 import { h, clear } from '../core/dom.js';
 import { icon } from './icons.js';
-import { library } from '../core/store.js';
+import { library, settings } from '../core/store.js';
 import { isOnline } from '../core/sources.js';
+import { catalog } from '../core/catalog.js';
+import { resolveControls, buildProfile } from '../core/controls.js';
+import { canUseGamepad, createGamepad } from './gamepad.js';
+import { keepAwake } from '../core/native.js';
 
 const LOAD_TIMEOUT_MS = 25000;
 
@@ -114,6 +118,45 @@ export function createGameStage(game, source, { onPlay = null, onExit = null, so
   let iframe = null;
   let timeoutId = null;
   let cleanupLoad = null;
+  let pad = null;
+  let padPending = false;
+
+  /** Perfil de controles do jogo (ou um padrão quando a ficha não descreve teclas). */
+  async function padProfile() {
+    const map = await catalog.loadControls();
+    const found = resolveControls(game, map);
+    if (found) return found;
+    return { ...buildProfile(['Left', 'Right', 'Up', 'Down', 'Space']), keys: [], confidence: 'manual' };
+  }
+
+  /** Monta os controles na tela quando a tecla tem como chegar ao jogo. */
+  async function mountPad() {
+    if (pad || padPending) return pad;
+    if (!settings.get('onScreenControls')) return null;
+    if (!canUseGamepad(stage)) return null;
+    padPending = true;
+    try {
+      const profile = await padProfile();
+      if (state === 'idle' || !stage.isConnected) return null;
+      pad?.destroy();
+      pad = createGamepad({
+        game,
+        profile,
+        host: stage,
+        onChange: (visible) => {
+          stage.dispatchEvent(new CustomEvent('cj:pad-change', { detail: { visible }, bubbles: true }));
+        },
+      });
+      return pad;
+    } finally {
+      padPending = false;
+    }
+  }
+
+  function destroyPad() {
+    pad?.destroy();
+    pad = null;
+  }
 
   function showLoading(message = 'Carregando o jogo…') {
     hideLoading();
@@ -226,6 +269,8 @@ export function createGameStage(game, source, { onPlay = null, onExit = null, so
     stage.querySelector('.game-stage__error')?.remove();
     document.body.classList.add('is-playing');
     onPlay?.(game, source);
+    if (settings.get('keepAwake')) keepAwake(true);
+    mountPad();
 
     if (source.mode === 'none') {
       showError('falhou');
@@ -265,6 +310,8 @@ export function createGameStage(game, source, { onPlay = null, onExit = null, so
     iframe?.remove();
     iframe = null;
     stage.querySelectorAll('ruffle-player').forEach((node) => node.remove());
+    destroyPad();
+    keepAwake(false);
     hideLoading();
     stage.querySelector('.game-stage__error')?.remove();
     state = 'idle';
@@ -282,10 +329,24 @@ export function createGameStage(game, source, { onPlay = null, onExit = null, so
     destroy() {
       clearTimeout(timeoutId);
       cleanupLoad?.();
+      destroyPad();
+      keepAwake(false);
       iframe?.remove();
       document.body.classList.remove('is-playing');
       document.body.classList.remove('is-theater-mode');
       exitFullscreen();
+    },
+    /** Alterna os controles na tela e devolve o estado final. */
+    async togglePad() {
+      const current = pad || (await mountPad());
+      if (!current) return null;
+      return current.toggle();
+    },
+    canUsePad() {
+      return canUseGamepad(stage) && Boolean(settings.get('onScreenControls'));
+    },
+    get pad() {
+      return pad;
     },
     get state() {
       return state;
@@ -298,6 +359,12 @@ export function createGameStage(game, source, { onPlay = null, onExit = null, so
 /** Barra de ferramentas do jogo: tela cheia, favorito, reiniciar. */
 export function createGameToolbar(game, source, stageApi, { onFavoriteToggle = null } = {}) {
   const expandBtn = h('button.icon-btn', { type: 'button' }, [icon('expand', { size: 17 }), 'Tela cheia']);
+  const padBtn = stageApi.canUsePad?.()
+    ? h('button.icon-btn', { type: 'button', 'data-action': 'pad', 'aria-pressed': 'false' }, [
+        icon('gamepad', { size: 17 }),
+        'Controles',
+      ])
+    : null;
   const restartBtn = h('button.icon-btn', { type: 'button' }, [icon('reload', { size: 17 }), 'Reiniciar']);
   const isFav = library.isFavorite(game.id);
   const favBtn = h('button.icon-btn', { type: 'button', 'aria-pressed': String(isFav), class: isFav ? 'is-on' : '' }, [
@@ -311,6 +378,19 @@ export function createGameToolbar(game, source, stageApi, { onFavoriteToggle = n
     }
     enterFullscreen(stageApi.node);
   });
+
+  if (padBtn) {
+    const syncPad = (visible) => {
+      padBtn.classList.toggle('is-on', Boolean(visible));
+      padBtn.setAttribute('aria-pressed', String(Boolean(visible)));
+    };
+    padBtn.addEventListener('click', async () => {
+      if (stageApi.state === 'idle') stageApi.play();
+      const visible = await stageApi.togglePad();
+      syncPad(visible);
+    });
+    stageApi.node.addEventListener('cj:pad-change', (event) => syncPad(event.detail?.visible));
+  }
 
   restartBtn.addEventListener('click', () => {
     stageApi.stop();
@@ -339,6 +419,7 @@ export function createGameToolbar(game, source, stageApi, { onFavoriteToggle = n
 
   return h('div.game-toolbar', null, [
     expandBtn,
+    padBtn,
     restartBtn,
     h('span.game-toolbar__spacer'),
     favBtn,
